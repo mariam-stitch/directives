@@ -1,0 +1,21 @@
+@switch(role) {
+  @case("admin") {
+    <h2>Admin Panel</h2>
+  }
+  @case("user") {
+    <h2>User Panel</h2>
+  }
+  @default {
+    <h2>Guest Panel</h2>
+  }
+}
+
+<hr>
+
+@if(users.length == 0) {
+  <p>No users found</p>
+}@else {
+  @for(user of users; track $index) {
+    <p>{{ user }}</p>
+  }
+}

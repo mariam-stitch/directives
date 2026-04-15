@@ -1,0 +1,82 @@
+<input type="text" appInput/>
+
+<br><br><br>
+
+<input type="text" [(ngModel)]="search" placeholder="Search..."/>
+
+<ul>
+  @for (item of filteredItems; track item) {
+    <li>{{ item }}</li>
+  }
+</ul>
+
+@if (filteredItems.length == 0) {
+  <p>No results</p>
+}
+
+<br><br>
+
+<p appClick>Click me</p>
+
+<br><br>
+
+<select [(ngModel)]="role">
+  <option value="admin">Admin</option>
+  <option value="user">User</option>
+  <option value="guest">Guest</option>
+</select>
+
+@switch(role) {
+  @case("admin") {
+    <p>Admin Panel</p>
+  }
+  @case("user") {
+    <p>User Panel</p>
+  }
+  @default {
+    <p>Guest View</p>
+  }
+}
+
+
+<br><br>
+
+<input type="password" appPassword/>
+
+<br><br><br><br>
+
+<button (click)="toggle()">
+  Toggle Section
+</button>
+
+@if (isVisible) {
+  <section>
+    <h1>Hello</h1>
+  </section>
+}
+
+<br><br><br><br>
+
+<input type="text" appInputEvent/>
+
+<br><br><br>
+
+<ul>
+  @for (item of items; track item) {
+    <li (click)="selectItem(item)"[style.background]="item == selectedItem ? 'yellow' : 'transparent'">
+      {{ item }}
+    </li>
+  }
+</ul>
+
+<br><br>
+
+<input type="text" appInputColor/>
+
+<br><br><br><br>
+
+<app-dashboard></app-dashboard>
+
+<br><br><br><br>
+
+<app-names></app-names>

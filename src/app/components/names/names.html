@@ -1,0 +1,6 @@
+<input [(ngModel)]="newName" placeholder="Enter name">
+<button (click)="addName()">Add</button>
+
+<p *ngFor="let name of MyName; let i = index"[style.background]="i % 2 == 0 ? 'red' : 'green'">
+  {{ name }}
+</p>
